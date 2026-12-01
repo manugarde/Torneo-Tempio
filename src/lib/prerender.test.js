@@ -47,10 +47,9 @@ describe('paginaStatica', () => {
 
 describe('inietta', () => {
   const index = '<html><head><title>T</title></head><body><div id="avvio" role="status" style="x"><img src="l.webp" /> Caricamento…</div><div id="app"></div></body></html>'
-  it('sostituisce la schermata d\'avvio e aggiunge il JSON-LD', () => {
+  it('mette l\'HTML statico sotto la schermata d\'avvio (che resta) e aggiunge il JSON-LD', () => {
     const out = inietta(index, '<p>statico</p>', { '@type': 'SportsEvent', name: 'a</script>' })
-    expect(out).toContain('<div id="avvio"><p>statico</p></div><div id="app">')
-    expect(out).not.toContain('Caricamento')
+    expect(out).toContain('Caricamento…</div><div id="statico"><p>statico</p></div><div id="app">')
     expect(out).toContain('<script type="application/ld+json" id="ld-evento">{"@type":"SportsEvent","name":"a\\u003c/script>"}</script></head>')
   })
   it('senza evento: niente JSON-LD', () => {

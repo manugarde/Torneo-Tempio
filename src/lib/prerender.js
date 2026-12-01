@@ -1,5 +1,5 @@
 // HTML statico della home per i motori di ricerca (scripts/prerender.js, al deploy).
-// L'app lo toglie appena ha i dati: è la schermata d'avvio con dentro i contenuti veri.
+// L'app lo toglie appena ha i dati, insieme alla schermata d'avvio che lo copre.
 import { computeStandings } from './calc/standings.js'
 import { matchScore } from './calc/score.js'
 import { ordinaPerData, perId } from './util.js'
@@ -51,9 +51,12 @@ export function paginaStatica({ anno, impostazioni, squadre, partite, notizie })
   ].join('')
 }
 
-/** Mette l'HTML statico al posto della schermata d'avvio (stesso id: l'app la toglie già) e il JSON-LD nel <head>. */
+/**
+ * Mette l'HTML statico sotto la schermata d'avvio (che lo copre: niente pagina senza stile per chi visita,
+ * ma è nel DOM per i bot) e il JSON-LD nel <head>. L'app toglie #avvio e #statico insieme.
+ */
 export function inietta(index, statico, evento) {
-  const out = index.replace(/<div id="avvio"[\s\S]*?<\/div>/, () => `<div id="avvio">${statico}</div>`)
+  const out = index.replace('<div id="app">', () => `<div id="statico">${statico}</div><div id="app">`)
   if (!evento) return out
   // \u003c: un "</script>" nei dati non chiude il tag.
   const ld = `<script type="application/ld+json" id="ld-evento">${JSON.stringify(evento).replace(/</g, '\\u003c')}</script>`

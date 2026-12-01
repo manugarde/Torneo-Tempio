@@ -37,7 +37,7 @@ try {
   const [squadre, partite, notizie] = await Promise.all(['squadre', 'partite', 'notizie'].map((r) => raccolta(`edizioni/${anno}/${r}`)))
 
   const index = await readFile(FILE, 'utf8')
-  const out = inietta(index, paginaStatica({ anno, impostazioni, squadre, partite, notizie }), eventoJsonLd(anno, impostazioni, partite))
+  const out = inietta(index, paginaStatica({ anno, impostazioni, squadre, partite, notizie }), eventoJsonLd(anno, impostazioni, partite, squadre))
   await writeFile(FILE, out)
   console.log(`prerender: edizione ${anno}, ${squadre.length} squadre, ${partite.length} partite, ${notizie.length} notizie`)
 } catch (e) {

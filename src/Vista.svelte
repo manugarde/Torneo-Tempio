@@ -38,13 +38,13 @@
   // Si disegna solo con i dati arrivati (impostazioni e, in home, notizie e partite): niente salti di layout.
   const DATI_HOME = ['notizie', 'partite', 'squadre', 'serate']
   const pronta = $derived(ed.pronta('impostazioni') && (Corrente !== Home || DATI_HOME.every((k) => ed.pronta(k))))
-  $effect(() => { if (pronta) document.getElementById('avvio')?.remove() })
+  $effect(() => { if (pronta) document.querySelectorAll('#avvio, #statico').forEach((e) => e.remove()) })
 
   // Evento schema.org per Google, solo per l'edizione corrente e coi dati veri (no simulazione).
   // Aggiorna quello scritto al deploy (scripts/prerender.js) invece di aggiungerne un secondo.
   $effect(() => {
     if (storica || simulazione()) return
-    const dati = eventoJsonLd(anno, ed.impostazioni, ed.partite)
+    const dati = eventoJsonLd(anno, ed.impostazioni, ed.partite, ed.squadre)
     if (!dati) return
     const s = document.getElementById('ld-evento')
       ?? document.head.appendChild(Object.assign(document.createElement('script'), { id: 'ld-evento', type: 'application/ld+json' }))

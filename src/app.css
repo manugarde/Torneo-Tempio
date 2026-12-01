@@ -103,6 +103,3 @@ button, input, select { font: inherit; color: inherit; }
 .azioni { display: flex; flex-wrap: wrap; gap: 8px; }
 .voce-admin { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; min-height: 56px; }
 .voce-admin > :first-child { min-width: 0; }
-
-/* Home statica scritta al deploy (scripts/prerender.js): visibile finché l'app non ha i dati. */
-div#avvio:not([style]) { max-width: 960px; margin: 0 auto; padding: 16px; }

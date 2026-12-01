@@ -20,5 +20,12 @@ describe('eventoJsonLd', () => {
     expect(e.startDate).toBe('2027-06-05T18:00:00.000Z')
     expect(e.endDate).toBe('2027-06-20T19:00:00.000Z')
     expect(e.location.name).toBe(imp.luogo)
+    expect(e.organizer.name).toBe('Trapatainer')
+    expect(e.offers.price).toBe(0)
+    expect(e.performer).toBeUndefined()
+  })
+  it('performer: le squadre iscritte', () => {
+    const e = eventoJsonLd('2027', imp, [{ dataOra: new Date() }], [{ id: 'a', nome: 'Faè' }])
+    expect(e.performer).toEqual([{ '@type': 'SportsTeam', name: 'Faè' }])
   })
 })

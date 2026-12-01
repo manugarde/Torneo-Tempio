@@ -1,7 +1,8 @@
 /** Dati strutturati schema.org dell'edizione (evento per Google); null finché nessuna partita ha una data. */
-export function eventoJsonLd(anno, imp, partite) {
+export function eventoJsonLd(anno, imp, partite, squadre = []) {
   const date = partite.map((p) => p.dataOra).filter((d) => d instanceof Date).sort((a, b) => a - b)
   if (!date.length) return null
+  const sito = 'https://manugarde.github.io/Torneo-Tempio/'
   return {
     '@context': 'https://schema.org',
     '@type': 'SportsEvent',
@@ -17,7 +18,12 @@ export function eventoJsonLd(anno, imp, partite) {
       name: imp.luogo,
       address: { '@type': 'PostalAddress', streetAddress: imp.luogo, addressLocality: 'Ormelle', addressRegion: 'TV', addressCountry: 'IT' },
     },
-    image: 'https://manugarde.github.io/Torneo-Tempio/logo.webp',
-    url: 'https://manugarde.github.io/Torneo-Tempio/',
+    image: `${sito}logo.webp`,
+    url: sito,
+    // Trapatainer: lo stesso gruppo che gestisce il campetto (e il suo Instagram).
+    organizer: { '@type': 'Organization', name: 'Trapatainer', ...(imp.instagram && { sameAs: [imp.instagram] }) },
+    // Ingresso gratuito.
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: sito },
+    ...(squadre.length && { performer: squadre.map((s) => ({ '@type': 'SportsTeam', name: s.nome })) }),
   }
 }

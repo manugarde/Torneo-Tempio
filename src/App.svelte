@@ -8,7 +8,8 @@
   const meta = useMeta()
   const anno = $derived(route.query.ed ?? meta.corrente)
   // Schermata d'avvio di index.html: senza edizione la toglie qui, altrimenti Vista.svelte.
-  $effect(() => { if (meta.ready && !anno) document.getElementById('avvio')?.remove() })
+  // #statico: HTML per i bot scritto al deploy (scripts/prerender.js), coperto dalla schermata d'avvio.
+  $effect(() => { if (meta.ready && !anno) document.querySelectorAll('#avvio, #statico').forEach((e) => e.remove()) })
 </script>
 
 {#if !meta.ready}
