@@ -4,6 +4,7 @@
   import { route } from './lib/router.svelte.js'
   import { authState } from './lib/auth.svelte.js'
   import { computeSuspensions } from './lib/calc/suspensions.js'
+  import { eventoJsonLd } from './lib/seo.js'
   import Header from './components/Header.svelte'
   import Nav from './components/Nav.svelte'
   import Home from './routes/Home.svelte'
@@ -38,6 +39,16 @@
   const DATI_HOME = ['notizie', 'partite', 'squadre', 'serate']
   const pronta = $derived(ed.pronta('impostazioni') && (Corrente !== Home || DATI_HOME.every((k) => ed.pronta(k))))
   $effect(() => { if (pronta) document.getElementById('avvio')?.remove() })
+
+  // Evento schema.org per Google, solo per l'edizione corrente e coi dati veri (no simulazione).
+  $effect(() => {
+    if (storica || simulazione()) return
+    const dati = eventoJsonLd(anno, ed.impostazioni, ed.partite)
+    if (!dati) return
+    const s = Object.assign(document.createElement('script'), { type: 'application/ld+json', textContent: JSON.stringify(dati) })
+    document.head.append(s)
+    return () => s.remove()
+  })
 </script>
 
 {#if pronta}
