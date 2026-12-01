@@ -41,13 +41,14 @@
   $effect(() => { if (pronta) document.getElementById('avvio')?.remove() })
 
   // Evento schema.org per Google, solo per l'edizione corrente e coi dati veri (no simulazione).
+  // Aggiorna quello scritto al deploy (scripts/prerender.js) invece di aggiungerne un secondo.
   $effect(() => {
     if (storica || simulazione()) return
     const dati = eventoJsonLd(anno, ed.impostazioni, ed.partite)
     if (!dati) return
-    const s = Object.assign(document.createElement('script'), { type: 'application/ld+json', textContent: JSON.stringify(dati) })
-    document.head.append(s)
-    return () => s.remove()
+    const s = document.getElementById('ld-evento')
+      ?? document.head.appendChild(Object.assign(document.createElement('script'), { id: 'ld-evento', type: 'application/ld+json' }))
+    s.textContent = JSON.stringify(dati)
   })
 </script>
 
