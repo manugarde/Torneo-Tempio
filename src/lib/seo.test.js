@@ -22,6 +22,8 @@ describe('eventoJsonLd', () => {
     expect(e.location.name).toBe(imp.luogo)
     expect(e.organizer.name).toBe('Trapatainer')
     expect(e.offers.price).toBe(0)
+    expect(e.offers.validFrom).toBe('2027-05-06T18:00:00.000Z')
+    expect(e.organizer.url).toBe('https://manugarde.github.io/Torneo-Tempio/')
     expect(e.performer).toBeUndefined()
   })
   it('performer: le squadre iscritte', () => {

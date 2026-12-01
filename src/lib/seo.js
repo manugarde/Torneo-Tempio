@@ -21,9 +21,9 @@ export function eventoJsonLd(anno, imp, partite, squadre = []) {
     image: `${sito}logo.webp`,
     url: sito,
     // Trapatainer: lo stesso gruppo che gestisce il campetto (e il suo Instagram).
-    organizer: { '@type': 'Organization', name: 'Trapatainer', ...(imp.instagram && { sameAs: [imp.instagram] }) },
-    // Ingresso gratuito.
-    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: sito },
+    organizer: { '@type': 'Organization', name: 'Trapatainer', url: imp.instagram || sito, ...(imp.instagram && { sameAs: [imp.instagram] }) },
+    // Ingresso gratuito; validFrom: non c'è vendita, Google lo chiede comunque: 30 giorni prima della prima partita.
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: sito, validFrom: new Date(date[0] - 30 * 864e5).toISOString() },
     ...(squadre.length && { performer: squadre.map((s) => ({ '@type': 'SportsTeam', name: s.nome })) }),
   }
 }
